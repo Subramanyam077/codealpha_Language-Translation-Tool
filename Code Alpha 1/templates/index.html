@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Language Translation Tool</h1>
+
+    <form method="POST">
+        <div class="row">
+            <div>
+                <label>Source Language</label>
+                <select name="source">
+                    <option value="auto" {% if source_lang == "auto" %}selected{% endif %}>Auto Detect</option>
+                    <option value="en" {% if source_lang == "en" %}selected{% endif %}>English</option>
+                    <option value="hi" {% if source_lang == "hi" %}selected{% endif %}>Hindi</option>
+                    <option value="te" {% if source_lang == "te" %}selected{% endif %}>Telugu</option>
+                    <option value="ta" {% if source_lang == "ta" %}selected{% endif %}>Tamil</option>
+                    <option value="fr" {% if source_lang == "fr" %}selected{% endif %}>French</option>
+                    <option value="es" {% if source_lang == "es" %}selected{% endif %}>Spanish</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Target Language</label>
+                <select name="target">
+                    <option value="hi" {% if target_lang == "hi" %}selected{% endif %}>Hindi</option>
+                    <option value="en" {% if target_lang == "en" %}selected{% endif %}>English</option>
+                    <option value="te" {% if target_lang == "te" %}selected{% endif %}>Telugu</option>
+                    <option value="ta" {% if target_lang == "ta" %}selected{% endif %}>Tamil</option>
+                    <option value="fr" {% if target_lang == "fr" %}selected{% endif %}>French</option>
+                    <option value="es" {% if target_lang == "es" %}selected{% endif %}>Spanish</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Enter Text</label>
+        <textarea name="text" placeholder="Type text to translate...">{{ input_text }}</textarea>
+
+        <button type="submit" class="translate-btn">Translate</button>
+    </form>
+
+    <label>Translated Text</label>
+    <div class="output" id="translatedText">{{ translated_text }}</div>
+
+    <div class="actions">
+        <button type="button" class="small-btn" onclick="copyText()">Copy</button>
+        <button type="button" class="small-btn" onclick="speakText()">Speak</button>
+    </div>
+
+    {% if audio_file %}
+        <audio controls>
+            <source src="{{ url_for('static', filename=audio_file) }}" type="audio/mpeg">
+        </audio>
+    {% endif %}
+</div>
+
+<script>
+    function copyText() {
+        const text = document.getElementById("translatedText").innerText;
+
+        if (text.trim() !== "") {
+            navigator.clipboard.writeText(text);
+            alert("Translated text copied!");
+        }
+    }
+
+    function speakText() {
+        const text = document.getElementById("translatedText").innerText;
+
+        if (text.trim() !== "") {
+            const speech = new SpeechSynthesisUtterance(text);
+            speechSynthesis.speak(speech);
+        }
+    }
+</script>
+
+</body>
+</html>
